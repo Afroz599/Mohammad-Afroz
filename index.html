@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Afroz | Data Analyst & Developer Portfolio</title>
+<link href="[https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@400;600;700&display=swap](https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DInter:wght%40300%3B400%3B600%3B700%26family%3DPoppins:wght%40400%3B600%3B700%26display%3Dswap)" rel="stylesheet">
+<style>
+:root {
+--primary-bg: #0f172a;
+--secondary-bg: #1e293b;
+--accent-color: #38bdf8;
+--text-main: #f8fafc;
+--text-dim: #94a3b8;
+--glass: rgba(255, 255, 255, 0.03);
+--glass-border: rgba(255, 255, 255, 0.1);
+--transition: all 0.3s ease;
+}
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--primary-bg);
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 700;
+    }
+
+    /* --- Custom Scrollbar --- */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--primary-bg); }
+    ::-webkit-scrollbar-thumb { background: var(--secondary-bg); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-color); }
+
+    /* --- Navigation --- */
+    nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 10%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        transition: var(--transition);
+        backdrop-filter: blur(10px);
+    }
+
+    nav.scrolled {
+        padding: 1rem 10%;
+        background: rgba(15, 23, 42, 0.9);
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--accent-color);
+        text-decoration: none;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+    }
+
+    .nav-links a {
+        color: var(--text-dim);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+        color: var(--accent-color);
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 10%;
+        background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.05), transparent);
+    }
+
+    .profile-container {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        margin-bottom: 2rem;
+        border-radius: 50%;
+        padding: 5px;
+        background: linear-gradient(45deg, var(--accent-color), transparent);
+        animation: fadeInDown 1s ease;
+    }
+
+    .profile-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--secondary-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--accent-color);
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: -1px;
+        animation: fadeInUp 1s ease;
+    }
+
+    .hero p.title {
+        font-size: 1.25rem;
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+        font-weight: 500;
+        animation: fadeInUp 1.2s ease;
+    }
+
+    .hero p.tagline {
+        max-width: 600px;
+        color: var(--text-dim);
+        margin-bottom: 2.5rem;
+        animation: fadeInUp 1.4s ease;
+    }
+
+    .cta-group {
+        display: flex;
+        gap: 1.5rem;
+        animation: fadeInUp 1.6s ease;
+    }
+
+    .btn {
+        padding: 0.8rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: var(--transition);
+        cursor: pointer;
+    }
+
+    .btn-primary {
+        background: var(--accent-color);
+        color: var(--primary-bg);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-secondary {
+        border: 1px solid var(--glass-border);
+        color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+        background: var(--glass);
+        border-color: var(--accent-color);
+    }
+
+    /* --- Sections General --- */
+    section {
+        padding: 100px 10%;
+    }
+
+    .section-header {
+        margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: inline-block;
+        border-bottom: 3px solid var(--accent-color);
+    }
+
+    /* --- About Section --- */
+    .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    .about-text p {
+        margin-bottom: 1.5rem;
+        color: var(--text-dim);
+        font-size: 1.1rem;
+    }
+
+    /* --- Skills Section --- */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .skill-category {
+        background: var(--glass);
+        padding: 2rem;
+        border-radius: 20px;
+        border: 1px solid var(--glass-border);
+        transition: var(--transition);
+    }
+
+    .skill-category:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent-color);
+    }
+
+    .skill-category h3 {
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+    }
+
+    .skill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+    }
+
+    .skill-tag {
+        background: var(--secondary-bg);
+        padding: 0.4rem 1rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        color: var(--text-main);
+        border: 1px solid var(--glass-border);
+    }
+
+    /* --- Timeline (Experience & Education) --- */
+    .timeline {
+        position: relative;
+        max-width: 800px;
+    }
+
+    .timeline-item {
+        position: relative;
+        padding-left: 2rem;
+        border-left: 2px solid var(--glass-border);
+        margin-bottom: 3rem;
+    }
+
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: -9px;
+        top: 0;
+        width: 16px;
+        height: 16px;
+        background: var(--accent-color);
+        border-radius: 50%;
+    }
+
+    .timeline-date {
+        font-size: 0.9rem;
+        color: var(--accent-color);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .timeline-title {
+        font-size: 1.3rem;
+        margin-bottom: 0.3rem;
+    }
+
+    .timeline-sub {
+        font-size: 1rem;
+        color: var(--text-dim);
+        margin-bottom: 1rem;
+    }
+
+    /* --- Certifications & Awards --- */
+    .grid-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .card {
+        background: var(--glass);
+        padding: 1.5rem;
+        border-radius: 15px;
+        border: 1px solid var(--glass-border);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .card h4 {
+        margin-bottom: 0.5rem;
+        color: var(--text-main);
+    }
+
+    .card p {
+        color: var(--text-dim);
+        font-size: 0.9rem;
+    }
+
+    /* --- Contact --- */
+    .contact-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .social-links a {
+        color: var(--text-main);
+        font-size: 1.5rem;
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    .social-links a:hover {
+        color: var(--accent-color);
+        transform: scale(1.1);
+    }
+
+    /* --- Footer --- */
+    footer {
+        padding: 3rem 10%;
+        text-align: center;
+        border-top: 1px solid var(--glass-border);
+        color: var(--text-dim);
+        font-size: 0.9rem;
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInDown {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+        .nav-links { display: none; }
+        .hero h1 { font-size: 2.5rem; }
+        .about-content { grid-template-columns: 1fr; }
+        section { padding: 60px 5%; }
+    }
+</style>
+
+```
+
+</head>
+<body>
+
+```
+<nav id="navbar">
+    <a href="#" class="logo">MA.</a>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="profile-container">
+        <div class="profile-img">AM</div>
+    </div>
+    <h1>Mohammad Afroz</h1>
+    <p class="title">Data Analyst | Python Developer | Computer Science Engineer</p>
+    <p class="tagline">Empowering business decisions through data-driven insights and building intelligent, logic-based solutions. Bridging the gap between raw data and actionable strategy.</p>
+    <div class="cta-group">
+        <a href="#" class="btn btn-primary" onclick="alert('Resume download coming soon!')">Download CV</a>
+        <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+    </div>
+</section>
+
+<section id="about" class="reveal">
+    <div class="section-header">
+        <h2>About Me</h2>
+    </div>
+    <div class="about-content">
+        <div class="about-text">
+            <p>I am a dedicated and results-driven Computer Science student with a strong foundation in programming, analytics, and emerging technologies. With coding and data interpretation as my core strengths, I consistently apply my skills in real-world scenarios.</p>
+            <p>Currently, I am expanding my expertise as a Business Analyst Intern, applying Lean Six Sigma frameworks and advanced analytical tools like Power BI and SQL to solve complex business problems.</p>
+            <p>Beyond technical skills, I am recognized as an Ambassador of Peace (World Peace Festival) and have served in key leadership roles like Vice Chair of the Student Activities Council (SAC).</p>
+        </div>
+        <div class="skill-category">
+            <h3>Core Philosophy</h3>
+            <p style="color: var(--text-dim);">"Think. Code. Predict. I believe in writing efficient code to automate the mundane and using predictive analytics to shape the future."</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="reveal">
+    <div class="section-header">
+        <h2>Technical Arsenal</h2>
+    </div>
+    <div class="skills-grid">
+        <div class="skill-category">
+            <h3>Data & Analytics</h3>
+            <div class="skill-list">
+                <span class="skill-tag">Business Analysis</span>
+                <span class="skill-tag">MySQL / SQL</span>
+                <span class="skill-tag">Power BI</span>
+                <span class="skill-tag">EDA</span>
+                <span class="skill-tag">Data Visualization</span>
+                <span class="skill-tag">Lean Six Sigma</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3>Programming</h3>
+            <div class="skill-list">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Java</span>
+                <span class="skill-tag">C Language</span>
+                <span class="skill-tag">Automation</span>
+                <span class="skill-tag">Logic Design</span>
+            </div>
+        </div>
+        <div class="skill-category">
+            <h3>Tools & Platforms</h3>
+            <div class="skill-list">
+                <span class="skill-tag">Microsoft Excel</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Kubernetes</span>
+                <span class="skill-tag">Jenkins</span>
+                <span class="skill-tag">Vertex AI</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="experience" class="reveal">
+    <div class="section-header">
+        <h2>Professional Experience</h2>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-date">October 2025 - Present</div>
+            <h3 class="timeline-title">Business Analyst Intern</h3>
+            <p class="timeline-sub">Uptoskills, India</p>
+            <p style="color: var(--text-dim);">Applying Lean Six Sigma and analytical frameworks to solve business problems. Enhancing decision-making through Power BI, Excel, and SQL-driven insights.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">September 2025</div>
+            <h3 class="timeline-title">Data Analyst Intern</h3>
+            <p class="timeline-sub">Vodafone Intelligent Solutions (VOIS)</p>
+            <p style="color: var(--text-dim);">Focused on data cleaning, visualization, and Exploratory Data Analysis (EDA) using Python to extract significant trends and support strategic decisions.</p>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-date">August 2025</div>
+            <h3 class="timeline-title">Python Programming Intern</h3>
+            <p class="timeline-sub">Vault of Codes</p>
+            <p style="color: var(--text-dim);">Strengthened problem-solving through automation and logic-based mini-projects, improving overall coding proficiency and efficiency.</p>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="reveal">
+    <div class="section-header">
+        <h2>Key Initiatives</h2>
+    </div>
+    <div class="grid-cards">
+        <div class="card">
+            <div>
+                <h4>Coding 2.0</h4>
+                <p>Organized a major Debugging Challenge (Season 3) covering Python, Java, OS, DBMS, and C for technical students.</p>
+            </div>
+            <div class="skill-list" style="margin-top: 1rem;">
+                <span class="skill-tag">Leadership</span>
+                <span class="skill-tag">Technical Quiz</span>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h4>The Coding Stall</h4>
+                <p>Designed and led an interactive logic-based competition to foster practical coding skills among peers.</p>
+            </div>
+            <div class="skill-list" style="margin-top: 1rem;">
+                <span class="skill-tag">Event Org</span>
+                <span class="skill-tag">Problem Solving</span>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h4>AI Application Dev</h4>
+                <p>Hands-on project experience building real-world AI applications using Google Gemini and Imagen.</p>
+            </div>
+            <div class="skill-list" style="margin-top: 1rem;">
+                <span class="skill-tag">Gemini</span>
+                <span class="skill-tag">Vertex AI</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="education" class="reveal">
+    <div class="section-header">
+        <h2>Education</h2>
+    </div>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-date">2022 - 2026</div>
+            <h3 class="timeline-title">Bachelor of Technology - Computer Science</h3>
+            <p class="timeline-sub">Vaagdevi College of Engineering, Warangal</p>
+            <p style="color: var(--text-dim);">Focused on Software Engineering, Data Science, and Cybersecurity. Active leader in Student Activities Council (SAC).</p>
+        </div>
+    </div>
+</section>
+
+<section id="certifications" class="reveal">
+    <div class="section-header">
+        <h2>Certifications & Honors</h2>
+    </div>
+    <div class="grid-cards">
+        <div class="card">
+            <h4>Yuva Shanthi Dootha Award</h4>
+            <p>Ambassador of Peace - World Peace Festival Recognition for community engagement.</p>
+        </div>
+        <div class="card">
+            <h4>Power BI Job Simulation</h4>
+            <p>PwC Switzerland - Real-world data visualization and reporting.</p>
+        </div>
+        <div class="card">
+            <h4>Cyber Job Simulation</h4>
+            <p>Deloitte Australia - Cybersecurity fundamentals and practical applications.</p>
+        </div>
+        <div class="card">
+            <h4>DevOps Mastery</h4>
+            <p>Jenkins, Docker & Kubernetes Step-by-Step (Udemy).</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="reveal">
+    <div class="contact-container">
+        <div class="section-header">
+            <h2>Get In Touch</h2>
+            <p style="color: var(--text-dim);">I am always open to exploring new opportunities and collaborations.</p>
+        </div>
+        <a href="mailto:afrozmohommad072@gmail.com" class="btn btn-primary">Email Me</a>
+        <div class="social-links">
+            <a href="[https://www.linkedin.com/in/mohommad-afroz](https://www.linkedin.com/in/mohommad-afroz)" target="_blank">LinkedIn</a>
+            <a href="#">GitHub</a>
+            <a href="#">Portfolio</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Mohammad Afroz. Built with precision and logic.</p>
+    <p style="font-size: 0.7rem; margin-top: 0.5rem; opacity: 0.5;">Think • Code • Predict</p>
+</footer>
+
+<script>
+    // Scroll Effect for Navbar
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            nav.classList.add('scrolled');
+        } else {
+            nav.classList.remove('scrolled');
+        }
+    });
+
+    // Scroll Reveal Animation
+    const revealEntries = document.querySelectorAll('.reveal');
+    
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    revealEntries.forEach(el => revealObserver.observe(el));
+
+    // Active Link Highlighting
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+```
+
+</body>
+</html>

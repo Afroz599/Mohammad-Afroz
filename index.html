@@ -52,7 +52,6 @@ nav {
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
-    transition: var(--transition);
     background: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--glass-border);
@@ -74,12 +73,11 @@ nav {
     color: var(--text-dim);
     text-decoration: none;
     font-size: 0.9rem;
-    transition: var(--transition);
 }
 
 .nav-links a:hover { color: var(--accent-color); }
 
-/* Hero Section */
+/* Hero */
 .hero {
     height: 100vh;
     display: flex;
@@ -102,10 +100,9 @@ nav {
     justify-content: center;
     font-size: 3rem;
     background: var(--secondary-bg);
-    box-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
 }
 
-.hero h1 { font-size: 4rem; margin-bottom: 0.5rem; }
+.hero h1 { font-size: 4rem; }
 .hero .title { font-size: 1.25rem; color: var(--accent-color); margin-bottom: 2.5rem; }
 
 /* Buttons */
@@ -114,12 +111,9 @@ nav {
     border-radius: 5px;
     text-decoration: none;
     font-weight: 600;
-    transition: var(--transition);
-    display: inline-block;
 }
 
 .btn-primary { background: var(--accent-color); color: white; }
-.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(168, 85, 247, 0.4); }
 
 /* Sections */
 section { padding: 100px 10%; }
@@ -137,10 +131,7 @@ section { padding: 100px 10%; }
     border-radius: 12px;
     border: 1px solid var(--glass-border);
     margin-bottom: 1.5rem;
-    transition: var(--transition);
 }
-
-.card:hover { border-color: var(--accent-color); transform: scale(1.01); }
 
 .tag {
     display: inline-block;
@@ -152,23 +143,11 @@ section { padding: 100px 10%; }
     margin: 5px;
 }
 
-.contact-box {
-    text-align: center;
-    background: linear-gradient(135deg, #1a0b2e, #000);
-    padding: 4rem;
-    border-radius: 20px;
-}
-
 footer {
     text-align: center;
     padding: 2rem;
     border-top: 1px solid var(--glass-border);
     color: var(--text-dim);
-}
-
-@media (max-width: 768px) {
-    .hero h1 { font-size: 2.5rem; }
-    .nav-links { display: none; }
 }
 </style>
 </head>
@@ -180,7 +159,7 @@ footer {
     <div class="nav-links">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
     </div>
 </nav>
@@ -188,18 +167,18 @@ footer {
 <section class="hero">
     <div class="profile-img">AM</div>
     <h1>Afroz Mohammad</h1>
-    <p class="title">Data Analytics Intern | Python Developer | Business Analyst</p>
+    <p class="title">Data Analyst | Python Developer | Business Analytics Team Lead</p>
     <a href="mailto:afrozmohommad072@gmail.com" class="btn btn-primary">Let's Connect</a>
 </section>
 
 <section id="about">
     <div class="section-header"><h2>Professional Summary</h2></div>
     <p style="font-size: 1.2rem; color: var(--text-dim);">
-        Dedicated Computer Science student at Vaagdevi Engineering College with a strong foundation in programming and analytics. 
-        I specialize in data handling, reporting, and improving analytical workflows, having completed impactful internships at VOIS and Vault of Codes. 
-        Recognized as a "Yuva Shanthi Dootha" (Ambassador of Peace) for leadership and community engagement.
-        Additionally, I actively contributed to the Student Activity Center (SAC) as Code-Geek Coordinator and Vice Chair, where I led technical initiatives, mentored peers, and organized workshops. 
-        I am also the creator of InterBot, an AI-powered assistant designed to streamline intern onboarding, task guidance, and learning support.
+        Dedicated Computer Science student at Vaagdevi Engineering College with strong expertise in data analytics, Python development, and business analysis.
+        Completed impactful internships at Vodafone Idea Foundation (VOIS), VaultofCodes, and UptoSkills.
+        Honored with the <strong>Ambassador of Peace – Yuva Shanthi Dootha Award</strong> for leadership, social responsibility, and community engagement.
+        Actively contributed to the Student Activity Center (SAC) as Code-Geek Coordinator and Vice Chair.
+        Creator of <strong>InterBot</strong>, an AI-powered intern support assistant.
     </p>
 </section>
 
@@ -207,79 +186,75 @@ footer {
     <div class="section-header"><h2>Work Experience</h2></div>
 
     <div class="card">
-        <h3>Business Analyst Intern</h3>
-        <p style="color: var(--accent-color);">UptoSkills | Oct 2025 - Present</p>
-        <p>Applying Lean Six Sigma and analytical frameworks to real-world business problems using Power BI, Excel, and SQL.</p>
+        <h3>Business Analytics Team Lead (Promoted)</h3>
+        <p style="color: var(--accent-color);">UptoSkills</p>
+        <p>
+            Promoted from Business Analyst Intern to Team Lead role for outstanding performance.
+            Led Lean Six Sigma projects, guided interns, assigned tasks, reviewed analytics outputs,
+            and ensured timely delivery of business insights.
+        </p>
     </div>
 
     <div class="card">
         <h3>Data Analyst Intern</h3>
-        <p style="color: var(--accent-color);">Vodafone Idea Foundation (VOIS) | Sept 2025</p>
-        <p>Performed data cleaning, visualization, and EDA using Python to extract trends and support data-driven decisions.</p>
+        <p style="color: var(--accent-color);">Vodafone Idea Foundation (VOIS)</p>
+        <p>
+            Conducted data cleaning, EDA, and visualization using Python.
+            Delivered a Netflix dataset analysis to uncover content trends and insights.
+        </p>
     </div>
 
     <div class="card">
         <h3>Python Intern</h3>
-        <p style="color: var(--accent-color);">VaultofCodes | Aug 2025</p>
-        <p>Developed Python-based automation and data analysis projects, improving efficiency and coding proficiency.</p>
+        <p style="color: var(--accent-color);">VaultofCodes</p>
+        <p>
+            Developed Python-based projects including a Virtual Pet application and an Expense Tracker,
+            strengthening logic building, file handling, and automation skills.
+        </p>
     </div>
 
     <div class="card">
         <h3>Code-Geek Coordinator & Vice Chair</h3>
         <p style="color: var(--accent-color);">Student Activity Center (SAC), VEC</p>
         <p>
-            Led technical communities, conducted coding sessions, coordinated hackathons and workshops, 
-            and mentored students in programming and problem-solving. Played a key role in organizing 
-            inter-college technical events and fostering peer learning.
-        </p>
-    </div>
-
-    <div class="card">
-        <h3>Founder & Developer – InterBot</h3>
-        <p style="color: var(--accent-color);">Personal AI Project</p>
-        <p>
-            Built InterBot, an AI-powered assistant to support interns with onboarding, task clarification, 
-            learning resources, and productivity guidance. Designed to improve intern engagement and 
-            reduce manual coordination using automation and conversational AI.
+            Conducted events such as Coding Stall, Web Development – Nifty 50, and Coding Seasons (1, 2, 3).
+            As Vice Chair, monitored coordinators’ roles, ensured smooth execution of events,
+            and supported strategic planning and discipline across SAC activities.
         </p>
     </div>
 </section>
 
-<section id="skills">
-    <div class="section-header"><h2>Technical Skills</h2></div>
-    <div class="card">
-        <h3>Core Expertise</h3>
-        <div style="margin-top: 1rem;">
-            <span class="tag">Business Analysis</span>
-            <span class="tag">Microsoft Excel</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">Python</span>
-            <span class="tag">Power BI</span>
-            <span class="tag">EDA</span>
-            <span class="tag">Docker & Kubernetes</span>
-        </div>
-    </div>
-</section>
+<section id="projects">
+    <div class="section-header"><h2>Projects</h2></div>
 
-<section id="education">
-    <div class="section-header"><h2>Education</h2></div>
     <div class="card">
-        <h3>B.Tech in Computer Science</h3>
-        <p>Vaagdevi College of Engineering, Warangal</p>
-        <p style="color: var(--text-dim);">Nov 2022 - Nov 2026</p>
+        <h3>InterBot – AI Intern Assistant</h3>
+        <p>AI-powered chatbot to assist interns with onboarding, task guidance, and learning support.</p>
+    </div>
+
+    <div class="card">
+        <h3>Virtual Pet & Expense Tracker</h3>
+        <p>Python applications built during VaultofCodes internship focusing on OOP, logic building, and automation.</p>
+    </div>
+
+    <div class="card">
+        <h3>Netflix Data Analysis</h3>
+        <p>Exploratory Data Analysis project at VOIS using Python to identify content trends and patterns.</p>
+    </div>
+
+    <div class="card">
+        <h3>Lean Six Sigma Business Project</h3>
+        <p>Process improvement and analytics project completed at UptoSkills using Lean Six Sigma methodologies.</p>
     </div>
 </section>
 
 <section id="contact">
-    <div class="contact-box">
-        <h2>Start a Project</h2>
-        <p style="margin-bottom: 2rem;">Email: afrozmohommad072@gmail.com</p>
-        <a href="https://www.linkedin.com/in/mohommad-afroz" class="btn btn-primary">LinkedIn Profile</a>
-    </div>
+    <div class="section-header"><h2>Contact</h2></div>
+    <p>Email: afrozmohommad072@gmail.com</p>
 </section>
 
 <footer>
-    <p>&copy; 2025 Afroz Mohammad. Built with Purple & Black Aesthetics.</p>
+    <p>&copy; 2025 Afroz Mohammad</p>
 </footer>
 
 </body>
